@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Candidate QR Scanner</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="https://unpkg.com/html5-qrcode" defer></script>
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="shell">
+      <section class="scanner-panel">
+        <div class="topbar">
+          <div class="title-block">
+            <span class="eyebrow">Venue Attendance</span>
+            <h1>Candidate QR Scanner</h1>
+            <p>Scan the candidate QR code to mark them present.</p>
+          </div>
+          <span id="cameraStatus" class="status-pill">Camera off</span>
+        </div>
+
+        <div class="scanner-shell">
+          <div id="reader"></div>
+          <div class="scan-frame" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button id="startButton" class="primary-action" type="button">Start Camera</button>
+          <button id="stopButton" class="secondary-action" type="button" disabled>Stop</button>
+        </div>
+      </section>
+
+      <aside class="result-panel">
+        <div class="stats">
+          <div class="stat-card marked">
+            <span id="markedCount">0</span>
+            <p>Marked</p>
+          </div>
+          <div class="stat-card duplicate">
+            <span id="duplicateCount">0</span>
+            <p>Already present</p>
+          </div>
+          <div class="stat-card failed">
+            <span id="failedCount">0</span>
+            <p>Failed</p>
+          </div>
+        </div>
+
+        <div id="resultCard" class="result-card idle">
+          <h2>Ready</h2>
+          <p>No scan has been processed yet.</p>
+        </div>
+
+        <div class="history-wrap">
+          <h2>Recent Scans</h2>
+          <ol id="historyList"></ol>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
